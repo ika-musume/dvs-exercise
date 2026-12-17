@@ -1,0 +1,5 @@
+#!/bin/bash
+cd "$(dirname "$0")"
+rm -f stop-monitor
+export QT_QPA_PLATFORM=xcb
+exec env/bin/python app.py "$@"

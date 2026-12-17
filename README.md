@@ -4,6 +4,8 @@ Experimental DVS sensor bring-up project for the Linaro E850-96
 development board based on Samsung Exynos850.
 
 Status: Work in Progress / Experimental
+[E850 DVS 노트 모니터](tools/iidx/README.md) — USB 이더넷을 통해 DVS 이벤트를 수신하고 건반과 스크래치 타이밍을 표시하는 실험입니다.
+
 
 ## E850–DVS 연결 및 포팅 강의 슬라이드
 

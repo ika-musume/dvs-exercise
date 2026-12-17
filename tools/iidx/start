@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+if systemctl --user is-active --quiet iidx-focus; then
+    touch stop-stripes
+    sleep 2
+fi
+./board 'test -f /tmp/stream.py' || { echo 'Check USB Ethernet and run boot.sh and deploy.sh after board reboot.' >&2; exit 1; }
+exec systemd-run --user --collect --unit=iidx-monitor --working-directory="$PWD" --setenv=DISPLAY="$DISPLAY" --setenv=XAUTHORITY="${XAUTHORITY:-}" "$PWD/monitor"
